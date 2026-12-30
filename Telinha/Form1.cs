@@ -217,11 +217,11 @@ namespace Telinha
 
             if (string.IsNullOrWhiteSpace(busca))
             {
-                queryPesquisa = "SELECT * FROM dados";
+                queryPesquisa = "SELECT id, nome, dataNascimento, idade FROM dados ORDER BY id";
             }
             else
             {
-                queryPesquisa = "SELECT * FROM dados WHERE nome LIKE @busca";
+                queryPesquisa = "SELECT id, nome, dataNascimento, idade FROM dados WHERE nome LIKE @busca ORDER BY id";
             }
 
             try
@@ -231,8 +231,14 @@ namespace Telinha
                 {
                     if (!string.IsNullOrWhiteSpace(busca))
                     {
+                        // Escapa % e _ para pesquisar o texto digitado, sem virar curinga
+                        string buscaEscapada = busca
+                            .Replace("\\", "\\\\")
+                            .Replace("%", "\\%")
+                            .Replace("_", "\\_");
+
                         cmd.Parameters.Add("@busca", MySqlDbType.VarChar).Value =
-                            "%" + busca + "%";
+                            "%" + buscaEscapada + "%";
                     }
 
                     using (MySqlDataAdapter selecao = new MySqlDataAdapter(cmd))
