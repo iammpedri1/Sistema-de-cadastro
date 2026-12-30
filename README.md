@@ -1,5 +1,7 @@
 # Sistema de Cadastro
 
+[![Licença: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 Programa para cadastrar pessoas com nome, idade e data de nascimento, com os dados salvos na própria máquina.
 
 Status: projeto de estudo, para uso local.
@@ -32,3 +34,7 @@ Preencha nome, idade e data de nascimento de uma pessoa fictícia — por exempl
 ## Contribuição
 
 Sugestões e problemas podem ser abertos nas issues do repositório.
+
+## Licença
+
+Este projeto está sob a licença MIT — veja o arquivo [LICENSE](LICENSE).
