@@ -12,6 +12,12 @@ namespace Telinha
         {
             InitializeComponent();
 
+            // Para usar outro banco, defina a variável CADASTRO_CONEXAO
+            string? conexaoAmbiente = Environment.GetEnvironmentVariable("CADASTRO_CONEXAO");
+
+            if (!string.IsNullOrWhiteSpace(conexaoAmbiente))
+                conexao = conexaoAmbiente;
+
             dtpDataNascimento.Format = DateTimePickerFormat.Custom;
             dtpDataNascimento.CustomFormat = "dd/MM/yyyy";
 

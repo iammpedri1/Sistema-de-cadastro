@@ -15,7 +15,7 @@ Programa para cadastrar pessoas com nome, idade e data de nascimento, com os dad
 
 - Windows
 - SDK do .NET 10
-- MySQL local, com o banco de dados e as tabelas já criados. O repositório não traz essa criação pronta, e a conexão fica no código, podendo precisar de ajuste para a sua máquina.
+- MySQL local, com o banco de dados e as tabelas já criados. O repositório não traz essa criação pronta. A conexão padrão é com o MySQL local; para usar outra, defina a variável de ambiente `CADASTRO_CONEXAO` com a sua conexão.
 
 ## Como executar
 
