@@ -36,7 +36,7 @@
             btnSalva = new Button();
             dataGridView1 = new DataGridView();
             txtBuscar = new TextBox();
-            label1 = new Label();
+            lblPesquisa = new Label();
             btnPesquisar = new Button();
             btnEditar = new Button();
             btnExcluir = new Button();
@@ -69,7 +69,6 @@
             lblNome.Size = new Size(56, 18);
             lblNome.TabIndex = 3;
             lblNome.Text = "Nome";
-            lblNome.Click += label1_Click;
             // 
             // lblIdade
             // 
@@ -122,15 +121,15 @@
             txtBuscar.Size = new Size(207, 23);
             txtBuscar.TabIndex = 8;
             // 
-            // label1
+            // lblPesquisa
             // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Verdana", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(12, 9);
-            label1.Name = "label1";
-            label1.Size = new Size(81, 18);
-            label1.TabIndex = 9;
-            label1.Text = "Pesquisa";
+            lblPesquisa.AutoSize = true;
+            lblPesquisa.Font = new Font("Verdana", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblPesquisa.Location = new Point(12, 9);
+            lblPesquisa.Name = "lblPesquisa";
+            lblPesquisa.Size = new Size(81, 18);
+            lblPesquisa.TabIndex = 9;
+            lblPesquisa.Text = "Pesquisa";
             // 
             // btnPesquisar
             // 
@@ -203,7 +202,7 @@
             Controls.Add(btnExcluir);
             Controls.Add(btnEditar);
             Controls.Add(btnPesquisar);
-            Controls.Add(label1);
+            Controls.Add(lblPesquisa);
             Controls.Add(txtBuscar);
             Controls.Add(dataGridView1);
             Controls.Add(btnSalva);
@@ -214,7 +213,6 @@
             Controls.Add(txtNome);
             Name = "Form1";
             Text = "Sistema de Cadastro - Pessoal";
-            Load += Form1_Load;
             ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
             ResumeLayout(false);
             PerformLayout();
@@ -230,7 +228,7 @@
         private Button btnSalva;
         private DataGridView dataGridView1;
         private TextBox txtBuscar;
-        private Label label1;
+        private Label lblPesquisa;
         private Button btnPesquisar;
         private Button btnEditar;
         private Button btnExcluir;

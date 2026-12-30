@@ -180,7 +180,7 @@ namespace Telinha
             BuscarDados(txtBuscar.Text.Trim());
         }
 
-        public void BuscarDados(string busca)
+        private void BuscarDados(string busca)
         {
             string queryPesquisa;
 
@@ -383,18 +383,5 @@ namespace Telinha
             BuscarDados("");
         }
 
-        private void button1_Click(object sender, EventArgs e)
-        {
-        }
-
-        private void label1_Click(object sender, EventArgs e)
-        {
-        }
-
-        private void Form1_Load(object sender, EventArgs e)
-        {
-            dtpDataNascimento.Format = DateTimePickerFormat.Custom;
-            dtpDataNascimento.CustomFormat = "dd/MM/yyyy";
-        }
     }
 }
