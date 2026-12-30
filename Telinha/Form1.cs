@@ -46,6 +46,19 @@ namespace Telinha
                 return false;
             }
 
+            if (dtpDataNascimento.Value.Date > DateTime.Today)
+            {
+                MessageBox.Show(
+                    "A data de nascimento não pode ser no futuro!",
+                    "Validação",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+
+                dtpDataNascimento.Focus();
+                return false;
+            }
+
             return true;
         }
 
@@ -150,6 +163,7 @@ namespace Telinha
         {
             txtNome.Clear();
             txtIdade.Clear();
+            txtBuscar.Clear();
             dtpDataNascimento.Value = DateTime.Today;
         }
 
