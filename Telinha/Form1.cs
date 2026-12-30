@@ -64,7 +64,7 @@ namespace Telinha
                           VALUES
                           (@nome, @dataNascimento, @idade)";
 
-                mensagem = "Cadastro";
+                mensagem = "Cadastro realizado com sucesso!";
             }
             else
             {
@@ -74,7 +74,7 @@ namespace Telinha
                               idade = @idade
                           WHERE id = @id";
 
-                mensagem = "Atualização";
+                mensagem = "Atualização realizada com sucesso!";
             }
 
             try
@@ -100,7 +100,7 @@ namespace Telinha
                     cmd.ExecuteNonQuery();
 
                     MessageBox.Show(
-                        $"{mensagem} realizado com sucesso!",
+                        mensagem,
                         "Sucesso",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Information
@@ -248,64 +248,8 @@ namespace Telinha
                 return;
             }
 
-            if (!ValidarCampos())
-                return;
-
-            string query = @"UPDATE dados
-                             SET nome = @nome,
-                                 idade = @idade,
-                                 dataNascimento = @dataNascimento
-                             WHERE id = @id";
-
-            try
-            {
-                using (MySqlConnection conexaoBD = new MySqlConnection(conexao))
-                using (MySqlCommand cmd = new MySqlCommand(query, conexaoBD))
-                {
-                    cmd.Parameters.Add("@nome", MySqlDbType.VarChar).Value =
-                        txtNome.Text.Trim();
-
-                    cmd.Parameters.Add("@idade", MySqlDbType.Int32).Value =
-                        int.Parse(txtIdade.Text.Trim());
-
-                    cmd.Parameters.Add("@dataNascimento", MySqlDbType.Date).Value =
-                        dtpDataNascimento.Value.Date;
-
-                    cmd.Parameters.Add("@id", MySqlDbType.Int32).Value = id;
-
-                    conexaoBD.Open();
-                    cmd.ExecuteNonQuery();
-
-                    MessageBox.Show(
-                        "Registro atualizado com sucesso!",
-                        "Sucesso",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Information
-                    );
-
-                    LimparCampos();
-                    id = 0;
-                    BuscarDados("");
-                }
-            }
-            catch (MySqlException ex)
-            {
-                MessageBox.Show(
-                    "Erro no banco de dados:\n\n" + ex.Message,
-                    "Erro MySQL",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error
-                );
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(
-                    "Erro ao atualizar:\n\n" + ex.Message,
-                    "Erro",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error
-                );
-            }
+            // Como já tem um registro selecionado, o Salvar faz a atualização
+            btnSalva_Click(sender, e);
         }
 
         private void btnExcluir_Click(object sender, EventArgs e)
