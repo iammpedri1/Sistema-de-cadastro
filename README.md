@@ -1,10 +1,8 @@
 # Sistema de Cadastro
 
-[![Licença: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-
 Programa para cadastrar pessoas com nome, idade e data de nascimento, com os dados salvos na própria máquina.
 
-Status: projeto de estudo, para uso local.
+[![Licença: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 ## Funcionalidades
 
@@ -29,11 +27,7 @@ dotnet run --project Telinha/Telinha.csproj
 
 ## Uso
 
-Preencha nome, idade e data de nascimento de uma pessoa fictícia — por exemplo, "Maria Exemplo", 30 anos — e salve. Depois pesquise por "Maria" para encontrar o cadastro e clique nele na lista para trazer os dados de volta aos campos e editar.
-
-## Contribuição
-
-Sugestões e problemas podem ser abertos nas issues do repositório.
+Um cadastro de exemplo: "Maria Exemplo", 30 anos, nascida em 12/03/1996. Pesquisando por "Maria", esse cadastro aparece na lista e, ao clicar nele, os dados voltam para os campos.
 
 ## Licença
 
