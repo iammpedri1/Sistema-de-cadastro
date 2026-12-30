@@ -167,9 +167,13 @@ namespace Telinha
             dtpDataNascimento.Value = DateTime.Today;
         }
 
-        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        private void dataGridView1_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0)
+                return;
+
+            if (dataGridView1.Rows[e.RowIndex].Cells[0].Value == null ||
+                dataGridView1.Rows[e.RowIndex].Cells[0].Value == DBNull.Value)
                 return;
 
             try
@@ -182,9 +186,7 @@ namespace Telinha
                     dataGridView1.Rows[e.RowIndex].Cells[1].Value
                 );
 
-                if (DateTime.TryParse(
-                    Convert.ToString(dataGridView1.Rows[e.RowIndex].Cells[2].Value),
-                    out DateTime dataNascimento))
+                if (dataGridView1.Rows[e.RowIndex].Cells[2].Value is DateTime dataNascimento)
                 {
                     dtpDataNascimento.Value = dataNascimento;
                 }
