@@ -97,7 +97,22 @@ namespace Telinha
                     }
 
                     conexaoBD.Open();
-                    cmd.ExecuteNonQuery();
+                    int linhasAfetadas = cmd.ExecuteNonQuery();
+
+                    if (linhasAfetadas == 0)
+                    {
+                        MessageBox.Show(
+                            "Esse registro não existe mais na tabela!",
+                            "Informação",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Information
+                        );
+
+                        LimparCampos();
+                        id = 0;
+                        BuscarDados("");
+                        return;
+                    }
 
                     MessageBox.Show(
                         mensagem,
@@ -286,7 +301,22 @@ namespace Telinha
                     cmd.Parameters.Add("@id", MySqlDbType.Int32).Value = id;
 
                     conexaoBD.Open();
-                    cmd.ExecuteNonQuery();
+                    int linhasAfetadas = cmd.ExecuteNonQuery();
+
+                    if (linhasAfetadas == 0)
+                    {
+                        MessageBox.Show(
+                            "Esse registro não existe mais na tabela!",
+                            "Informação",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Information
+                        );
+
+                        LimparCampos();
+                        id = 0;
+                        BuscarDados("");
+                        return;
+                    }
 
                     MessageBox.Show(
                         "Registro deletado com sucesso!",
