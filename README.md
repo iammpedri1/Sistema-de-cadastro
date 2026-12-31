@@ -21,7 +21,7 @@ dotnet run --project Telinha/Telinha.csproj
 
 ## Uso
 
-Cadastre "Maria Exemplo", 30 anos, nascida em 12/03/1996, e pesquise por "Maria" para encontrá-la na lista.
+Maria Silva, 30 anos, nascimento em 12/03/1996: o cadastro aparece na lista e a pesquisa por "Maria" mostra esse registro.
 
 ## Licença
 
